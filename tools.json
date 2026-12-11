@@ -1,0 +1,52 @@
+[
+  {
+    "name": "nisra_tables",
+    "description": "List NISRA (Northern Ireland) statistical tables whose title contains the given text, with table code, title and last update. Source: Northern Ireland Statistics and Research Agency.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Title text, e.g. \"population\", \"unemployment\", \"deaths\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max tables (default 20, max 100)."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "nisra_table_data",
+    "description": "Values from one NISRA (Northern Ireland) table by code, optionally narrowed by dimension, returned as labelled rows (latest period first). Source: Northern Ireland Statistics and Research Agency. Table codes come from nisra_tables.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "description": "Table code, e.g. \"MYE01T01\" (mid-year population estimates)."
+        },
+        "filters": {
+          "type": "object",
+          "description": "Optional map from dimension id to the value codes or labels to keep, e.g. {\"Sex\": [\"All persons\"], \"TLIST(A1)\": [\"2024\"]}.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max rows (default 50, max 500)."
+        }
+      },
+      "required": [
+        "table"
+      ]
+    }
+  }
+]
